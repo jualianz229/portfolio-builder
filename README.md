@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LOTUS Portfolio Builder
 
-## Getting Started
+Production-ready SaaS starter untuk portfolio builder multi-tenant yang menargetkan pengguna Indonesia.
 
-First, run the development server:
+## Tech stack
+
+- Next.js App Router
+- Tailwind CSS
+- Supabase Auth, Database, Storage
+- Midtrans QRIS
+- Vercel
+- Cloudflare wildcard subdomain
+
+## Jalankan lokal
+
+1. Buat file `.env.local` dari `.env.example`
+2. Isi variabel berikut:
+
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_ROOT_DOMAIN=lotus.my.id
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+MIDTRANS_SERVER_KEY=
+MIDTRANS_SNAP_BASE_URL=https://app.sandbox.midtrans.com/snap/v1
+```
+
+3. Jalankan schema SQL di Supabase menggunakan file `supabase/schema.sql`
+4. Siapkan bucket `portfolio-assets` dan aktifkan email/password auth di Supabase
+5. Jalankan aplikasi:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Seed akun demo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Setelah `.env.local` terisi dan schema Supabase sudah dijalankan:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run seed:users
+```
 
-## Learn More
+Akun default:
 
-To learn more about Next.js, take a look at the following resources:
+- Superadmin: `superadmin@lotus.local` / `SuperAdmin123!`
+- User: `user@lotus.local` / `User123456!`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Fitur utama
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Auth email/password dengan Supabase
+- Dashboard protected route
+- Template engine berbasis JSON
+- Editor portfolio dengan autosave dan real-time preview
+- Subdomain multi-tenant `username.lotus.my.id`
+- Payment flow Midtrans + webhook
+- Admin panel untuk monitoring user
+- Admin panel dapat mengubah status user menjadi `draft`, `active`, atau `expired`
+- Dynamic metadata untuk SEO

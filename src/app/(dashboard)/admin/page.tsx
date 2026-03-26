@@ -1,0 +1,21 @@
+import { redirect } from "next/navigation";
+import { AdminUsersTable } from "@/components/dashboard/admin-users-table";
+import { getAdminUsers, getCurrentAppUser } from "@/lib/domain/users";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminPage() {
+  const currentUser = await getCurrentAppUser();
+
+  if (!currentUser) {
+    redirect("/login");
+  }
+
+  if (currentUser.role !== "admin") {
+    redirect("/dashboard");
+  }
+
+  const users = await getAdminUsers();
+
+  return <AdminUsersTable users={users} />;
+}
