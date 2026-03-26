@@ -58,3 +58,8 @@ Akun default:
 - Admin panel untuk monitoring user
 - Admin panel dapat mengubah status user menjadi `draft`, `active`, atau `expired`
 - Dynamic metadata untuk SEO
+
+## Dokumen tambahan
+
+- Arsitektur: `docs/architecture.md`
+- Deployment: `docs/deployment.md`
