@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { DEFAULT_PORTFOLIO_DATA } from "@/data/default-portfolio";
+import { ensureUserRecord } from "@/lib/domain/users";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { defaultTemplateId, getTemplateById } from "@/lib/templates/catalog";
 import { slugifyUsername } from "@/lib/utils/domain";
@@ -14,6 +15,21 @@ export async function loginAction(formData: FormData) {
 
   if (error) {
     throw new Error(error.message);
+  }
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (user) {
+    await ensureUserRecord({
+      id: user.id,
+      email: user.email || email,
+      metadataUsername:
+        typeof user.user_metadata?.username === "string"
+          ? user.user_metadata.username
+          : undefined,
+    });
   }
 
   redirect("/dashboard");
@@ -41,7 +57,7 @@ export async function registerAction(formData: FormData) {
   }
 
   if (data.user) {
-    const { error: userError } = await supabase.from("users").insert({
+    const { error: userError } = await supabase.from("users").upsert({
       id: data.user.id,
       email,
       username,
@@ -54,7 +70,7 @@ export async function registerAction(formData: FormData) {
       throw new Error(userError.message);
     }
 
-    await supabase.from("profiles").upsert({
+    const { error: profileError } = await supabase.from("profiles").upsert({
       user_id: data.user.id,
       full_name: DEFAULT_PORTFOLIO_DATA.profile.fullName,
       profession: DEFAULT_PORTFOLIO_DATA.profile.profession,
@@ -66,6 +82,10 @@ export async function registerAction(formData: FormData) {
       contact_github: DEFAULT_PORTFOLIO_DATA.contact.github,
       contact_instagram: DEFAULT_PORTFOLIO_DATA.contact.instagram,
     });
+
+    if (profileError) {
+      throw new Error(profileError.message);
+    }
   }
 
   redirect("/dashboard");

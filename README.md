@@ -17,13 +17,13 @@ Production-ready SaaS starter untuk portfolio builder multi-tenant yang menarget
 2. Isi variabel berikut:
 
 ```env
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-NEXT_PUBLIC_ROOT_DOMAIN=lotus.my.id
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-MIDTRANS_SERVER_KEY=
-MIDTRANS_SNAP_BASE_URL=https://app.sandbox.midtrans.com/snap/v1
+NEXT_PUBLIC_ALAMAT_APLIKASI=http://localhost:3000
+NEXT_PUBLIC_DOMAIN_UTAMA=lotus.my.id
+NEXT_PUBLIC_URL_SUPABASE_PUBLIK=
+NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE=
+KUNCI_SERVER_SUPABASE_RAHASIA=
+KUNCI_SERVER_MIDTRANS=
+URL_SNAP_MIDTRANS=https://app.sandbox.midtrans.com/snap/v1
 ```
 
 3. Jalankan schema SQL di Supabase menggunakan file `supabase/schema.sql`
@@ -44,8 +44,10 @@ npm run seed:users
 
 Akun default:
 
-- Superadmin: `superadmin@lotus.local` / `SuperAdmin123!`
-- User: `user@lotus.local` / `User123456!`
+- Superadmin: `superadmin@lotus.local`
+- User: `user@lotus.local`
+
+Password tidak lagi disimpan hardcoded di repo. Gunakan env seed atau baca output saat script seed dijalankan.
 
 ## Fitur utama
 

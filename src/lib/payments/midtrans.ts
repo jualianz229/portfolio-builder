@@ -11,16 +11,16 @@ export async function createMidtransTransaction({
   amount: number;
   user: AppUser;
 }) {
-  const { MIDTRANS_SERVER_KEY, MIDTRANS_SNAP_BASE_URL } = getRequiredServerEnv([
-    "MIDTRANS_SERVER_KEY",
-    "MIDTRANS_SNAP_BASE_URL",
+  const { KUNCI_SERVER_MIDTRANS, URL_SNAP_MIDTRANS } = getRequiredServerEnv([
+    "KUNCI_SERVER_MIDTRANS",
+    "URL_SNAP_MIDTRANS",
   ]);
 
   const orderId = `lotus-${user.id}-${Date.now()}`;
-  const response = await fetch(`${MIDTRANS_SNAP_BASE_URL}/transactions`, {
+  const response = await fetch(`${URL_SNAP_MIDTRANS}/transactions`, {
     method: "POST",
     headers: {
-      Authorization: `Basic ${Buffer.from(`${MIDTRANS_SERVER_KEY}:`).toString("base64")}`,
+      Authorization: `Basic ${Buffer.from(`${KUNCI_SERVER_MIDTRANS}:`).toString("base64")}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
@@ -68,7 +68,7 @@ export async function createMidtransTransaction({
 }
 
 export async function handleMidtransWebhook(body: string) {
-  const { MIDTRANS_SERVER_KEY } = getRequiredServerEnv(["MIDTRANS_SERVER_KEY"]);
+  const { KUNCI_SERVER_MIDTRANS } = getRequiredServerEnv(["KUNCI_SERVER_MIDTRANS"]);
   const payload = JSON.parse(body) as {
     order_id: string;
     status_code: string;
@@ -80,7 +80,7 @@ export async function handleMidtransWebhook(body: string) {
   const expectedSignature = crypto
     .createHash("sha512")
     .update(
-      `${payload.order_id}${payload.status_code}${payload.gross_amount}${MIDTRANS_SERVER_KEY}`,
+      `${payload.order_id}${payload.status_code}${payload.gross_amount}${KUNCI_SERVER_MIDTRANS}`,
     )
     .digest("hex");
 

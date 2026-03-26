@@ -21,9 +21,9 @@ Repo sudah siap dipakai dari branch `main`.
 
 Data yang dibutuhkan dari Supabase:
 
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
+- `NEXT_PUBLIC_URL_SUPABASE_PUBLIK`
+- `NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE`
+- `KUNCI_SERVER_SUPABASE_RAHASIA`
 
 ## 3. Deploy ke Vercel
 
@@ -33,15 +33,15 @@ Data yang dibutuhkan dari Supabase:
 4. Tambahkan Environment Variables berikut:
 
 ```env
-NEXT_PUBLIC_APP_URL=https://lotus.my.id
-NEXT_PUBLIC_ROOT_DOMAIN=lotus.my.id
-NEXT_PUBLIC_SUPABASE_URL=...
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-SUPABASE_SERVICE_ROLE_KEY=...
-MIDTRANS_SERVER_KEY=...
-MIDTRANS_SNAP_BASE_URL=https://app.sandbox.midtrans.com/snap/v1
-SEED_SUPERADMIN_PASSWORD=SuperAdmin123!
-SEED_USER_PASSWORD=User123456!
+NEXT_PUBLIC_ALAMAT_APLIKASI=https://lotus.my.id
+NEXT_PUBLIC_DOMAIN_UTAMA=lotus.my.id
+NEXT_PUBLIC_URL_SUPABASE_PUBLIK=...
+NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE=...
+KUNCI_SERVER_SUPABASE_RAHASIA=...
+KUNCI_SERVER_MIDTRANS=...
+URL_SNAP_MIDTRANS=https://app.sandbox.midtrans.com/snap/v1
+KATA_SANDI_SEED_SUPERADMIN=
+KATA_SANDI_SEED_PENGGUNA_UJI=
 ```
 
 5. Jalankan deploy pertama.
@@ -112,7 +112,7 @@ Pastikan tidak ada record spesifik yang bentrok dengan wildcard.
 Di Midtrans sandbox/dashboard:
 
 1. Ambil `Server Key`.
-2. Simpan ke Vercel env `MIDTRANS_SERVER_KEY`.
+2. Simpan ke Vercel env `KUNCI_SERVER_MIDTRANS`.
 3. Set Notification / Webhook URL ke:
 
 ```txt
@@ -125,7 +125,7 @@ Kalau masih testing di sandbox, tetap gunakan:
 https://app.sandbox.midtrans.com/snap/v1
 ```
 
-untuk `MIDTRANS_SNAP_BASE_URL`.
+untuk `URL_SNAP_MIDTRANS`.
 
 ## 8. Seed akun demo
 
@@ -171,7 +171,7 @@ Periksa:
 Periksa:
 
 - URL webhook benar
-- environment pakai `MIDTRANS_SERVER_KEY` yang sesuai
+- environment pakai `KUNCI_SERVER_MIDTRANS` yang sesuai
 - body webhook masuk tanpa diubah proxy
 
 ## Referensi resmi

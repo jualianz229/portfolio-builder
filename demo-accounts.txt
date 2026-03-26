@@ -2,16 +2,17 @@ LOTUS Portfolio Builder Demo Accounts
 
 Superadmin
 Email: superadmin@lotus.local
-Password: SuperAdmin123!
+Password: dihasilkan saat seed dijalankan atau diisi lewat env lokal
 Role: admin
 Status: active
 
 User
 Email: user@lotus.local
-Password: User123456!
+Password: dihasilkan saat seed dijalankan atau diisi lewat env lokal
 Role: user
 Status: draft
 
 Notes
 - Accounts are created by running: npm run seed:users
 - Requires .env.local with Supabase credentials
+- Password tidak disimpan hardcoded di repo

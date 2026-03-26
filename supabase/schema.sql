@@ -79,6 +79,11 @@ on public.users
 for update
 using (auth.uid() = id);
 
+create policy "users insert own data"
+on public.users
+for insert
+with check (auth.uid() = id);
+
 create policy "profiles manage own data"
 on public.profiles
 for all

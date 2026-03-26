@@ -1,19 +1,24 @@
+import crypto from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
-const required = [
-  "NEXT_PUBLIC_SUPABASE_URL",
-  "SUPABASE_SERVICE_ROLE_KEY",
-];
+const supabaseUrl =
+  process.env.NEXT_PUBLIC_URL_SUPABASE_PUBLIK || process.env.NEXT_PUBLIC_SUPABASE_URL;
+const serviceRoleKey =
+  process.env.KUNCI_SERVER_SUPABASE_RAHASIA || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-for (const key of required) {
-  if (!process.env[key]) {
-    throw new Error(`Missing environment variable: ${key}`);
-  }
+if (!supabaseUrl) {
+  throw new Error(
+    "Missing environment variable: NEXT_PUBLIC_URL_SUPABASE_PUBLIK",
+  );
+}
+
+if (!serviceRoleKey) {
+  throw new Error("Missing environment variable: KUNCI_SERVER_SUPABASE_RAHASIA");
 }
 
 const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY,
+  supabaseUrl,
+  serviceRoleKey,
   {
     auth: {
       persistSession: false,
@@ -25,14 +30,20 @@ const supabase = createClient(
 const accounts = [
   {
     email: "superadmin@lotus.local",
-    password: process.env.SEED_SUPERADMIN_PASSWORD || "SuperAdmin123!",
+    password:
+      process.env.KATA_SANDI_SEED_SUPERADMIN ||
+      process.env.SEED_SUPERADMIN_PASSWORD ||
+      crypto.randomBytes(9).toString("base64url"),
     username: "superadmin",
     role: "admin",
     status: "active",
   },
   {
     email: "user@lotus.local",
-    password: process.env.SEED_USER_PASSWORD || "User123456!",
+    password:
+      process.env.KATA_SANDI_SEED_PENGGUNA_UJI ||
+      process.env.SEED_USER_PASSWORD ||
+      crypto.randomBytes(9).toString("base64url"),
     username: "lotus-user",
     role: "user",
     status: "draft",
@@ -180,9 +191,9 @@ for (const account of accounts) {
 console.log("Seed users created/updated successfully.");
 console.log("Superadmin:", {
   email: "superadmin@lotus.local",
-  password: process.env.SEED_SUPERADMIN_PASSWORD || "SuperAdmin123!",
+  password: accounts[0].password,
 });
 console.log("User:", {
   email: "user@lotus.local",
-  password: process.env.SEED_USER_PASSWORD || "User123456!",
+  password: accounts[1].password,
 });

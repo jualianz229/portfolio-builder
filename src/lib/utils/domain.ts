@@ -9,11 +9,16 @@ export function slugifyUsername(value: string) {
 }
 
 export function getBaseUrl() {
-  return process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  return (
+    process.env.NEXT_PUBLIC_ALAMAT_APLIKASI ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "http://localhost:3000"
+  );
 }
 
 export function getPublicPortfolioUrl(username: string) {
-  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "lotus.my.id";
+  const rootDomain =
+    process.env.NEXT_PUBLIC_DOMAIN_UTAMA || process.env.NEXT_PUBLIC_ROOT_DOMAIN || "lotus.my.id";
 
   if (getBaseUrl().includes("localhost")) {
     return `${getBaseUrl()}/s/${username}`;
@@ -27,7 +32,8 @@ export function extractTenantFromHost(host: string | null) {
     return null;
   }
 
-  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "lotus.my.id";
+  const rootDomain =
+    process.env.NEXT_PUBLIC_DOMAIN_UTAMA || process.env.NEXT_PUBLIC_ROOT_DOMAIN || "lotus.my.id";
   const normalized = host.replace(/^www\./, "");
 
   if (normalized === rootDomain || normalized.endsWith(".vercel.app")) {

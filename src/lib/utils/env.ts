@@ -1,29 +1,57 @@
 type EnvKey =
-  | "NEXT_PUBLIC_SUPABASE_URL"
-  | "NEXT_PUBLIC_SUPABASE_ANON_KEY"
-  | "SUPABASE_SERVICE_ROLE_KEY"
-  | "MIDTRANS_SERVER_KEY"
-  | "MIDTRANS_SNAP_BASE_URL";
+  | "NEXT_PUBLIC_URL_SUPABASE_PUBLIK"
+  | "NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE"
+  | "KUNCI_SERVER_SUPABASE_RAHASIA"
+  | "KUNCI_SERVER_MIDTRANS"
+  | "URL_SNAP_MIDTRANS";
+
+function pickEnv(...keys: string[]) {
+  for (const key of keys) {
+    const value = process.env[key];
+
+    if (value) {
+      return value;
+    }
+  }
+
+  return undefined;
+}
 
 export function getOptionalServerEnv() {
   return {
-    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
-    MIDTRANS_SERVER_KEY: process.env.MIDTRANS_SERVER_KEY,
-    MIDTRANS_SNAP_BASE_URL:
-      process.env.MIDTRANS_SNAP_BASE_URL || "https://app.sandbox.midtrans.com/snap/v1",
+    NEXT_PUBLIC_URL_SUPABASE_PUBLIK: pickEnv(
+      "NEXT_PUBLIC_URL_SUPABASE_PUBLIK",
+      "NEXT_PUBLIC_SUPABASE_URL",
+    ),
+    NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE: pickEnv(
+      "NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+    ),
+    KUNCI_SERVER_SUPABASE_RAHASIA: pickEnv(
+      "KUNCI_SERVER_SUPABASE_RAHASIA",
+      "SUPABASE_SERVICE_ROLE_KEY",
+    ),
+    KUNCI_SERVER_MIDTRANS: pickEnv("KUNCI_SERVER_MIDTRANS", "MIDTRANS_SERVER_KEY"),
+    URL_SNAP_MIDTRANS:
+      pickEnv("URL_SNAP_MIDTRANS", "MIDTRANS_SNAP_BASE_URL") ||
+      "https://app.sandbox.midtrans.com/snap/v1",
   };
 }
 
 export function getPublicBrowserEnv() {
-  const { NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY } = getOptionalServerEnv();
+  const {
+    NEXT_PUBLIC_URL_SUPABASE_PUBLIK,
+    NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE,
+  } = getOptionalServerEnv();
 
-  if (!NEXT_PUBLIC_SUPABASE_URL || !NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (!NEXT_PUBLIC_URL_SUPABASE_PUBLIK || !NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE) {
     throw new Error("Missing public Supabase environment variables.");
   }
 
-  return { NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY };
+  return {
+    NEXT_PUBLIC_URL_SUPABASE_PUBLIK,
+    NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE,
+  };
 }
 
 export function getRequiredServerEnv<T extends EnvKey[]>(keys: T) {

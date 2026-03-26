@@ -9,8 +9,11 @@ const AUTH_PATHS = ["/login", "/register"];
 export async function middleware(request: NextRequest) {
   const response = NextResponse.next();
   const tenant = extractTenantFromHost(request.headers.get("host"));
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const supabaseUrl =
+    process.env.NEXT_PUBLIC_URL_SUPABASE_PUBLIK || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey =
+    process.env.NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   let isAuthenticated = false;
 
