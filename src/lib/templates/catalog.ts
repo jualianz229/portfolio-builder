@@ -1,4 +1,9 @@
-import { PortfolioSection, PortfolioTheme, TemplateDefinition } from "@/types/domain";
+import {
+  PortfolioSection,
+  PortfolioTheme,
+  TemplateCategory,
+  TemplateDefinition,
+} from "@/types/domain";
 
 export const SECTION_LABELS = {
   hero: "Hero",
@@ -14,6 +19,7 @@ type LayoutPreset = {
   name: string;
   description: string;
   sections: PortfolioSection[];
+  category: TemplateCategory;
 };
 
 const THEMES: PortfolioTheme[] = [
@@ -202,6 +208,49 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "cloud" },
       { type: "contact", variant: "panel" },
     ],
+    category: "designer",
+  },
+  {
+    id: "immersive-showcase",
+    name: "Immersive Showcase",
+    description: "Hero sinematik penuh dengan showcase editorial untuk portfolio yang lebih dramatis.",
+    sections: [
+      { type: "hero", variant: "immersive" },
+      { type: "projects", variant: "editorial" },
+      { type: "about", variant: "split" },
+      { type: "skills", variant: "bars" },
+      { type: "experience", variant: "cards" },
+      { type: "contact", variant: "split" },
+    ],
+    category: "dark",
+  },
+  {
+    id: "executive-briefing",
+    name: "Executive Briefing",
+    description: "Struktur ringkas seperti briefing board untuk consultant, operator, dan leadership profile.",
+    sections: [
+      { type: "hero", variant: "frame" },
+      { type: "experience", variant: "timeline" },
+      { type: "about", variant: "plain" },
+      { type: "projects", variant: "editorial" },
+      { type: "skills", variant: "bars" },
+      { type: "contact", variant: "split" },
+    ],
+    category: "executive",
+  },
+  {
+    id: "creator-campaign",
+    name: "Creator Campaign",
+    description: "Layout showcase berlapis untuk creator dan agency yang ingin website terasa seperti launch page.",
+    sections: [
+      { type: "hero", variant: "spotlight" },
+      { type: "projects", variant: "editorial" },
+      { type: "about", variant: "card" },
+      { type: "experience", variant: "cards" },
+      { type: "skills", variant: "cloud" },
+      { type: "contact", variant: "split" },
+    ],
+    category: "agency",
   },
   {
     id: "split-pro",
@@ -215,6 +264,7 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "bars" },
       { type: "contact", variant: "panel" },
     ],
+    category: "developer",
   },
   {
     id: "minimal-story",
@@ -228,6 +278,7 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "cloud" },
       { type: "contact", variant: "minimal" },
     ],
+    category: "minimal",
   },
   {
     id: "spotlight-maker",
@@ -241,6 +292,7 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "bars" },
       { type: "contact", variant: "panel" },
     ],
+    category: "designer",
   },
   {
     id: "frame-studio",
@@ -254,6 +306,7 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "cloud" },
       { type: "contact", variant: "minimal" },
     ],
+    category: "agency",
   },
   {
     id: "showcase-compact",
@@ -267,6 +320,7 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "bars" },
       { type: "contact", variant: "minimal" },
     ],
+    category: "freelancer",
   },
   {
     id: "builder-journal",
@@ -280,6 +334,7 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "cloud" },
       { type: "contact", variant: "panel" },
     ],
+    category: "developer",
   },
   {
     id: "executive-onepage",
@@ -293,6 +348,7 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "bars" },
       { type: "contact", variant: "minimal" },
     ],
+    category: "executive",
   },
   {
     id: "creator-deck",
@@ -306,6 +362,7 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "cloud" },
       { type: "contact", variant: "panel" },
     ],
+    category: "designer",
   },
   {
     id: "portfolio-classic",
@@ -319,10 +376,206 @@ const LAYOUT_PRESETS: LayoutPreset[] = [
       { type: "skills", variant: "cloud" },
       { type: "contact", variant: "minimal" },
     ],
+    category: "minimal",
   },
 ];
 
-export const TEMPLATE_LIBRARY: TemplateDefinition[] = THEMES.flatMap((theme) =>
+const CURATED_TEMPLATE_SET: TemplateDefinition[] = [
+  createCuratedTemplate(
+    "atlas-engineer",
+    "Atlas Signal",
+    "developer",
+    THEMES[5],
+    LAYOUT_PRESETS[4],
+    "Template product engineer dengan visual dark-polished untuk builder modern 2026.",
+    [
+      { type: "hero", variant: "immersive" },
+      { type: "projects", variant: "editorial" },
+      { type: "about", variant: "split" },
+      { type: "experience", variant: "cards" },
+      { type: "skills", variant: "bars" },
+      { type: "contact", variant: "split" },
+    ],
+  ),
+  createCuratedTemplate(
+    "sora-designer",
+    "Sora Motion",
+    "designer",
+    THEMES[0],
+    LAYOUT_PRESETS[3],
+    "Template designer yang terasa editorial, ringan, dan siap untuk portfolio visual masa kini.",
+    [
+      { type: "hero", variant: "spotlight" },
+      { type: "about", variant: "split" },
+      { type: "projects", variant: "grid" },
+      { type: "skills", variant: "cloud" },
+      { type: "experience", variant: "cards" },
+      { type: "contact", variant: "minimal" },
+    ],
+  ),
+  createCuratedTemplate(
+    "cinder-agency",
+    "Cinder Launch",
+    "agency",
+    THEMES[7],
+    LAYOUT_PRESETS[12],
+    "Template agency dengan komposisi hero tegas, showcase lebar, dan feel campaign-site 2026.",
+    [
+      { type: "hero", variant: "spotlight" },
+      { type: "projects", variant: "editorial" },
+      { type: "about", variant: "card" },
+      { type: "experience", variant: "cards" },
+      { type: "skills", variant: "cloud" },
+      { type: "contact", variant: "split" },
+    ],
+  ),
+  createCuratedTemplate(
+    "linen-freelancer",
+    "Linen Solo",
+    "freelancer",
+    THEMES[6],
+    LAYOUT_PRESETS[5],
+    "Template freelancer yang rapi, cepat dipahami, dan cocok untuk jasa personal yang ingin terlihat premium.",
+    [
+      { type: "hero", variant: "centered" },
+      { type: "about", variant: "split" },
+      { type: "projects", variant: "list" },
+      { type: "skills", variant: "bars" },
+      { type: "experience", variant: "timeline" },
+      { type: "contact", variant: "minimal" },
+    ],
+  ),
+  createCuratedTemplate(
+    "north-executive",
+    "North Board",
+    "executive",
+    THEMES[8],
+    LAYOUT_PRESETS[11],
+    "Template executive dengan ritme yang lebih korporat, clean, dan kredibel untuk leadership profile.",
+    [
+      { type: "hero", variant: "frame" },
+      { type: "experience", variant: "timeline" },
+      { type: "about", variant: "plain" },
+      { type: "projects", variant: "editorial" },
+      { type: "skills", variant: "bars" },
+      { type: "contact", variant: "split" },
+    ],
+  ),
+  createCuratedTemplate(
+    "mono-minimal",
+    "Mono Serif",
+    "minimal",
+    THEMES[8],
+    LAYOUT_PRESETS[2],
+    "Template minimal bergaya editorial dengan whitespace besar dan presentasi yang dewasa.",
+    [
+      { type: "hero", variant: "minimal" },
+      { type: "about", variant: "plain" },
+      { type: "projects", variant: "cards" },
+      { type: "skills", variant: "cloud" },
+      { type: "experience", variant: "timeline" },
+      { type: "contact", variant: "minimal" },
+    ],
+  ),
+  createCuratedTemplate(
+    "nova-product",
+    "Nova Systems",
+    "developer",
+    THEMES[1],
+    LAYOUT_PRESETS[1],
+    "Template modern untuk product engineer dengan nuansa SaaS yang bersih dan meyakinkan.",
+    [
+      { type: "hero", variant: "centered" },
+      { type: "about", variant: "card" },
+      { type: "projects", variant: "grid" },
+      { type: "experience", variant: "cards" },
+      { type: "skills", variant: "bars" },
+      { type: "contact", variant: "panel" },
+    ],
+  ),
+  createCuratedTemplate(
+    "bloom-creator",
+    "Bloom Canvas",
+    "designer",
+    THEMES[2],
+    LAYOUT_PRESETS[8],
+    "Template kreator visual dengan hero ekspresif dan section yang terasa seperti mini showcase deck.",
+    [
+      { type: "hero", variant: "spotlight" },
+      { type: "projects", variant: "grid" },
+      { type: "about", variant: "split" },
+      { type: "experience", variant: "cards" },
+      { type: "skills", variant: "cloud" },
+      { type: "contact", variant: "panel" },
+    ],
+  ),
+  createCuratedTemplate(
+    "onyx-darkfolio",
+    "Onyx Frame",
+    "dark",
+    THEMES[5],
+    LAYOUT_PRESETS[10],
+    "Template dark portfolio dengan kontras tinggi, mood berani, dan vibe produk kreatif 2026.",
+    [
+      { type: "hero", variant: "immersive" },
+      { type: "projects", variant: "editorial" },
+      { type: "about", variant: "card" },
+      { type: "skills", variant: "bars" },
+      { type: "experience", variant: "cards" },
+      { type: "contact", variant: "split" },
+    ],
+  ),
+  createCuratedTemplate(
+    "auric-consultant",
+    "Auric Brief",
+    "executive",
+    THEMES[6],
+    LAYOUT_PRESETS[7],
+    "Template consultant dan strategic operator dengan presentasi yang terstruktur dan matang.",
+    [
+      { type: "hero", variant: "frame" },
+      { type: "about", variant: "split" },
+      { type: "experience", variant: "timeline" },
+      { type: "skills", variant: "bars" },
+      { type: "projects", variant: "list" },
+      { type: "contact", variant: "minimal" },
+    ],
+  ),
+  createCuratedTemplate(
+    "flora-personal",
+    "Flora Persona",
+    "freelancer",
+    THEMES[4],
+    LAYOUT_PRESETS[0],
+    "Template personal brand yang lembut, modern, dan tetap fokus pada hasil kerja.",
+    [
+      { type: "hero", variant: "centered" },
+      { type: "projects", variant: "grid" },
+      { type: "about", variant: "card" },
+      { type: "experience", variant: "timeline" },
+      { type: "skills", variant: "cloud" },
+      { type: "contact", variant: "minimal" },
+    ],
+  ),
+  createCuratedTemplate(
+    "studio-ribbon",
+    "Studio Ribbon",
+    "agency",
+    THEMES[9],
+    LAYOUT_PRESETS[12],
+    "Template studio modern dengan visual lebih dinamis untuk portfolio client work dan campaign.",
+    [
+      { type: "hero", variant: "frame" },
+      { type: "projects", variant: "editorial" },
+      { type: "experience", variant: "cards" },
+      { type: "about", variant: "card" },
+      { type: "skills", variant: "cloud" },
+      { type: "contact", variant: "split" },
+    ],
+  ),
+];
+
+const GENERATED_TEMPLATE_SET = THEMES.flatMap((theme) =>
   LAYOUT_PRESETS.map((layout) => ({
     id: `lotus-${theme.id}-${layout.id}`,
     name: `${theme.label} ${layout.name}`,
@@ -330,11 +583,58 @@ export const TEMPLATE_LIBRARY: TemplateDefinition[] = THEMES.flatMap((theme) =>
     previewGradient: theme.previewGradient,
     sections: layout.sections,
     theme,
+    category: theme.id === "midnight" ? "dark" : layout.category,
+    layoutStyle: resolveLayoutStyle(theme.id === "midnight" ? "dark" : layout.category),
   })),
-).slice(0, 100);
+);
+
+export const TEMPLATE_LIBRARY: TemplateDefinition[] = [
+  ...CURATED_TEMPLATE_SET,
+  ...GENERATED_TEMPLATE_SET.filter(
+    (candidate) => !CURATED_TEMPLATE_SET.some((template) => template.id === candidate.id),
+  ),
+].slice(0, 100);
 
 export const defaultTemplateId = TEMPLATE_LIBRARY[0].id;
 
 export function getTemplateById(templateId: string) {
   return TEMPLATE_LIBRARY.find((template) => template.id === templateId) || TEMPLATE_LIBRARY[0];
+}
+
+function createCuratedTemplate(
+  id: string,
+  name: string,
+  category: TemplateCategory,
+  theme: PortfolioTheme,
+  layout: LayoutPreset,
+  description: string,
+  sections = layout.sections,
+): TemplateDefinition {
+  return {
+    id: `lotus-${id}`,
+    name,
+    description,
+    previewGradient: theme.previewGradient,
+    sections,
+    theme,
+    category,
+    layoutStyle: resolveLayoutStyle(category),
+  };
+}
+
+function resolveLayoutStyle(category: TemplateCategory): TemplateDefinition["layoutStyle"] {
+  switch (category) {
+    case "agency":
+      return "campaign";
+    case "executive":
+      return "board";
+    case "minimal":
+      return "minimal";
+    case "designer":
+      return "editorial";
+    case "dark":
+      return "campaign";
+    default:
+      return "canvas";
+  }
 }

@@ -16,7 +16,7 @@ export function buildPortfolioMetadata(portfolio: PortfolioBundle | null): Metad
       title: `${portfolio.profile.fullName} | ${portfolio.profile.profession}`,
       description: portfolio.profile.bio,
       url: `https://${portfolio.user.username}.lotus.my.id`,
-      siteName: "LOTUS Portfolio Builder",
+      siteName: "Portoku",
     },
     twitter: {
       card: "summary_large_image",

@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { Manrope, Syne } from "next/font/google";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lotus.my.id"),
   title: {
-    default: "LOTUS Portfolio Builder",
-    template: "%s | LOTUS Portfolio Builder",
+    default: "Portoku",
+    template: "%s | Portoku",
   },
   description:
-    "Bangun portfolio profesional berbahasa Indonesia, edit tanpa coding, bayar saat siap publish, lalu tayang di username.lotus.my.id.",
+    "Portoku by Akusara Project. Branding Profesional, Jadi dalam Hitungan Menit.",
 };
 
 export default function RootLayout({
@@ -28,10 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="id"
-      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} h-full antialiased`}
-    >
+    <html lang="id" className={`${manrope.variable} ${syne.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { saveCurrentUserPortfolio } from "@/lib/domain/portfolio";
 import { portfolioPayloadSchema } from "@/lib/domain/schemas";
+import { getCurrentAppUser } from "@/lib/domain/users";
 
 export async function POST(request: Request) {
   try {
@@ -14,7 +16,15 @@ export async function POST(request: Request) {
       );
     }
 
+    const currentUser = await getCurrentAppUser();
     const result = await saveCurrentUserPortfolio(parsed.data);
+
+    if (currentUser?.username) {
+      revalidatePath(`/s/${currentUser.username}`);
+    }
+
+    revalidatePath("/dashboard");
+    revalidatePath("/dashboard/editor");
 
     return NextResponse.json({ ok: true, savedAt: result.savedAt });
   } catch (error) {

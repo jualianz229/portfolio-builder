@@ -1,0 +1,8 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" fill="#F5F7FB"/>
+  <rect x="54" y="54" width="692" height="892" rx="36" fill="#E6EAF0"/>
+  <circle cx="400" cy="332" r="126" fill="#CBD3E0"/>
+  <rect x="270" y="494" width="260" height="252" rx="100" fill="#7A879A"/>
+  <rect x="172" y="778" width="456" height="74" rx="24" fill="#FFFFFF" fill-opacity="0.72"/>
+  <text x="400" y="824" text-anchor="middle" fill="#283241" font-size="32" font-family="Arial, sans-serif">Executive Profile</text>
+</svg>

@@ -19,7 +19,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioRecord = {
   projects: [
     {
       id: "project-1",
-      name: "LOTUS Showcase",
+      name: "Portoku Showcase",
       description: "Contoh project untuk menunjukkan kemampuan merancang pengalaman digital end-to-end.",
       techStack: ["Next.js", "Tailwind CSS", "Supabase"],
       link: "https://example.com",

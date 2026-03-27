@@ -7,7 +7,7 @@ export default function LoginPage() {
   return (
     <AuthCard
       title="Masuk ke dashboard"
-      description="Gunakan email dan password untuk melanjutkan mengelola portfolio Anda."
+      description="Buka kembali dashboard Anda untuk mengatur profil, karya, pengalaman, dan halaman website yang sedang Anda bangun."
       actionLabel="Masuk"
       footerLabel="Belum punya akun?"
       footerHref="/register"

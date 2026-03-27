@@ -1,20 +1,47 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { DEFAULT_PORTFOLIO_DATA } from "@/data/default-portfolio";
 import { ensureUserRecord } from "@/lib/domain/users";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { defaultTemplateId, getTemplateById } from "@/lib/templates/catalog";
 import { slugifyUsername } from "@/lib/utils/domain";
 
-export async function loginAction(formData: FormData) {
+export type AuthActionState = {
+  success: boolean;
+  redirectTo?: string;
+  formError?: string;
+  fieldErrors?: {
+    username?: string;
+    email?: string;
+    password?: string;
+  };
+};
+
+export async function loginAction(
+  _prevState: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
   const email = String(formData.get("email") || "");
   const password = String(formData.get("password") || "");
+  const fieldErrors = validateAuthFields({ email, password });
+
+  if (fieldErrors.email || fieldErrors.password) {
+    return {
+      success: false,
+      fieldErrors,
+      formError: "Periksa kembali email dan password Anda.",
+    };
+  }
+
   const supabase = await createServerSupabaseClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
-    throw new Error(error.message);
+    return {
+      success: false,
+      fieldErrors,
+      formError: mapSupabaseAuthError(error.message),
+    };
   }
 
   const {
@@ -32,13 +59,29 @@ export async function loginAction(formData: FormData) {
     });
   }
 
-  redirect("/dashboard");
+  return {
+    success: true,
+    redirectTo: "/dashboard",
+  };
 }
 
-export async function registerAction(formData: FormData) {
+export async function registerAction(
+  _prevState: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
   const email = String(formData.get("email") || "");
   const password = String(formData.get("password") || "");
   const username = slugifyUsername(String(formData.get("username") || ""));
+  const fieldErrors = validateAuthFields({ email, password, username, isRegister: true });
+
+  if (fieldErrors.username || fieldErrors.email || fieldErrors.password) {
+    return {
+      success: false,
+      fieldErrors,
+      formError: "Form pendaftaran belum valid. Mohon cek lagi input Anda.",
+    };
+  }
+
   const requestedTemplateId = String(formData.get("templateId") || "");
   const templateId = requestedTemplateId
     ? getTemplateById(requestedTemplateId).id
@@ -53,7 +96,11 @@ export async function registerAction(formData: FormData) {
   });
 
   if (error) {
-    throw new Error(error.message);
+    return {
+      success: false,
+      fieldErrors,
+      formError: mapSupabaseAuthError(error.message),
+    };
   }
 
   if (data.user) {
@@ -61,13 +108,18 @@ export async function registerAction(formData: FormData) {
       id: data.user.id,
       email,
       username,
-      role: "user",
+      role: "member",
+      membership: "free",
       status: "draft",
       template_id: templateId,
     });
 
     if (userError) {
-      throw new Error(userError.message);
+      return {
+        success: false,
+        fieldErrors,
+        formError: `Gagal membuat profil pengguna: ${userError.message}`,
+      };
     }
 
     const { error: profileError } = await supabase.from("profiles").upsert({
@@ -84,9 +136,82 @@ export async function registerAction(formData: FormData) {
     });
 
     if (profileError) {
-      throw new Error(profileError.message);
+      return {
+        success: false,
+        fieldErrors,
+        formError: `Gagal menyiapkan profil awal: ${profileError.message}`,
+      };
     }
   }
 
-  redirect("/dashboard");
+  return {
+    success: true,
+    redirectTo: "/dashboard",
+  };
+}
+
+function validateAuthFields({
+  email,
+  password,
+  username,
+  isRegister,
+}: {
+  email: string;
+  password: string;
+  username?: string;
+  isRegister?: boolean;
+}) {
+  const fieldErrors: AuthActionState["fieldErrors"] = {};
+
+  if (!email.trim()) {
+    fieldErrors.email = "Email wajib diisi.";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    fieldErrors.email = "Format email tidak valid.";
+  }
+
+  if (!password) {
+    fieldErrors.password = "Password wajib diisi.";
+  } else if (password.length < 8) {
+    fieldErrors.password = "Password minimal 8 karakter.";
+  } else if (
+    !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).+$/.test(password)
+  ) {
+    fieldErrors.password =
+      "Password harus memakai huruf besar, huruf kecil, angka, dan simbol. Contoh pola: Ba#4xxxx";
+  }
+
+  if (isRegister) {
+    if (!username?.trim()) {
+      fieldErrors.username = "Username wajib diisi.";
+    } else if (username.length < 3) {
+      fieldErrors.username = "Username minimal 3 karakter.";
+    } else if (!/^[a-z0-9-]+$/.test(username)) {
+      fieldErrors.username =
+        "Username hanya boleh berisi huruf kecil, angka, dan tanda minus.";
+    }
+  }
+
+  return fieldErrors;
+}
+
+function mapSupabaseAuthError(message: string) {
+  const normalized = message.toLowerCase();
+
+  if (normalized.includes("invalid login credentials")) {
+    return "Email atau password salah. Pastikan akun sudah terdaftar dan password benar.";
+  }
+
+  if (normalized.includes("user already registered")) {
+    return "Email ini sudah terdaftar. Silakan login atau gunakan email lain.";
+  }
+
+  if (normalized.includes("password should be at least")) {
+    return "Password terlalu pendek. Gunakan minimal 8 karakter.";
+  }
+
+  if (normalized.includes("email not confirmed")) {
+    return "Email belum terverifikasi. Cek inbox Anda atau matikan email confirmation di Supabase jika ingin login langsung.";
+  }
+
+  return `Autentikasi gagal: ${message}`;
 }

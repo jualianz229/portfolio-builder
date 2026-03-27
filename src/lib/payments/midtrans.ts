@@ -37,7 +37,7 @@ export async function createMidtransTransaction({
           id: "lotus-publish",
           price: amount,
           quantity: 1,
-          name: "LOTUS Portfolio Publish",
+          name: "Portoku Publish",
         },
       ],
       callbacks: {
@@ -110,6 +110,9 @@ export async function handleMidtransWebhook(body: string) {
     .eq("id", payment.id);
 
   if (nextStatus === "paid") {
-    await supabase.from("users").update({ status: "active" }).eq("id", payment.user_id);
+    await supabase
+      .from("users")
+      .update({ status: "active", membership: "paid" })
+      .eq("id", payment.user_id);
   }
 }

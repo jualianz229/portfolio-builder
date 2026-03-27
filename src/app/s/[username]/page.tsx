@@ -23,5 +23,9 @@ export default async function PublicPortfolioPage({ params }: PageProps) {
     notFound();
   }
 
-  return <PortfolioSite portfolio={portfolio} />;
+  return (
+    <div className="min-h-screen bg-[var(--lotus-page)]">
+      <PortfolioSite portfolio={portfolio} />
+    </div>
+  );
 }

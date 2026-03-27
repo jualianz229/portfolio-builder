@@ -1,0 +1,8 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" fill="#FBFBFA"/>
+  <rect x="60" y="60" width="680" height="880" rx="40" fill="#ECEAE4"/>
+  <circle cx="400" cy="334" r="126" fill="#DAD5CB"/>
+  <rect x="270" y="494" width="260" height="250" rx="102" fill="#A79F8E"/>
+  <rect x="170" y="778" width="460" height="74" rx="24" fill="#FFFFFF" fill-opacity="0.74"/>
+  <text x="400" y="824" text-anchor="middle" fill="#37322B" font-size="32" font-family="Arial, sans-serif">Minimal Designer</text>
+</svg>

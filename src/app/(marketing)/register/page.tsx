@@ -14,8 +14,8 @@ export default async function RegisterPage({
 
   return (
     <AuthCard
-      title="Buat akun LOTUS"
-      description="Mulai dengan template bawaan, lalu personalisasi konten portfolio Anda dari dashboard."
+      title="Buat akun Portoku"
+      description="Mulai dari tampilan yang sudah rapi, lalu sesuaikan identitas, karya, pengalaman, dan kontak profesional Anda dari satu dashboard."
       actionLabel="Daftar"
       footerLabel="Sudah punya akun?"
       footerHref="/login"

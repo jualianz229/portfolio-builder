@@ -1,20 +1,78 @@
 # LOTUS Portfolio Builder
 
-Production-ready SaaS starter untuk portfolio builder multi-tenant yang menargetkan pengguna Indonesia.
+LOTUS Portfolio Builder adalah website SaaS untuk membuat portfolio online tanpa coding.
+
+Pengguna bisa:
+- memilih template portfolio
+- mengedit isi website dari dashboard
+- melihat preview secara real-time
+- publish ke subdomain seperti `username.lotus.my.id`
+- memakai alur pembayaran publish
+
+Website ini ditujukan untuk:
+- developer
+- designer
+- freelancer
+- agency
+- consultant
+- personal brand
+
+## Apa yang ada di project ini
+
+Ini adalah aplikasi web multi-tenant berbasis Next.js yang menggabungkan:
+- halaman marketing
+- katalog template portfolio
+- sistem auth
+- dashboard editor
+- preview website full-page
+- publish flow
+- admin panel
+
+## Fitur utama
+
+- Auth email/password dengan Supabase
+- Protected dashboard route
+- Template engine berbasis JSON section
+- Banyak template portfolio dengan kategori berbeda
+- Preview template full-page
+- Dummy preview dengan persona, project, dan foto manusia asli
+- Editor portfolio tanpa coding
+- Autosave editor
+- Real-time preview
+- Multi-tenant subdomain `username.lotus.my.id`
+- Status user: `draft`, `active`, `expired`
+- Publish flow siap dihubungkan ke Midtrans
+- Admin panel untuk melihat dan mengatur user
+- Dynamic metadata untuk SEO
+- Homepage marketing dengan parallax section
+- Katalog template dengan kategori dan pagination
+- Responsive untuk mobile, tablet, dan desktop
 
 ## Tech stack
 
 - Next.js App Router
 - Tailwind CSS
-- Supabase Auth, Database, Storage
-- Midtrans QRIS
+- Supabase Auth
+- Supabase Database
+- Supabase Storage
+- Midtrans
 - Vercel
 - Cloudflare wildcard subdomain
 
+## Struktur produk singkat
+
+- Halaman utama marketing untuk menjelaskan produk
+- Halaman template untuk memilih desain
+- Register/login untuk masuk ke dashboard
+- Dashboard editor untuk mengubah konten website
+- Preview site untuk melihat hasil template
+- Public site untuk website user di subdomain
+- Admin panel untuk monitoring user
+
 ## Jalankan lokal
 
-1. Buat file `.env.local` dari `.env.example`
-2. Isi variabel berikut:
+1. Buat file `.env.local`
+2. Isi minimal env berikut:
 
 ```env
 NEXT_PUBLIC_ALAMAT_APLIKASI=http://localhost:3000
@@ -22,44 +80,64 @@ NEXT_PUBLIC_DOMAIN_UTAMA=lotus.my.id
 NEXT_PUBLIC_URL_SUPABASE_PUBLIK=
 NEXT_PUBLIC_KUNCI_PUBLIK_SUPABASE=
 KUNCI_SERVER_SUPABASE_RAHASIA=
-KUNCI_SERVER_MIDTRANS=
+KUNCI_SERVER_MIDTRANS=dummy-midtrans-key
 URL_SNAP_MIDTRANS=https://app.sandbox.midtrans.com/snap/v1
 ```
 
-3. Jalankan schema SQL di Supabase menggunakan file `supabase/schema.sql`
-4. Siapkan bucket `portfolio-assets` dan aktifkan email/password auth di Supabase
-5. Jalankan aplikasi:
+3. Jalankan schema SQL dari file `supabase/schema.sql`
+4. Aktifkan Email/Password Auth di Supabase
+5. Pastikan bucket `portfolio-assets` tersedia
+6. Jalankan:
 
 ```bash
+npm install
 npm run dev
 ```
 
-## Seed akun demo
+7. Buka:
 
-Setelah `.env.local` terisi dan schema Supabase sudah dijalankan:
+- `http://localhost:3000`
+- `http://localhost:3000/templates`
+- `http://localhost:3000/register`
+
+## Akun demo
+
+Jika ingin membuat akun demo lewat seed:
 
 ```bash
 npm run seed:users
 ```
 
-Akun default:
+Contoh akun:
+- `superadmin@lotus.local`
+- `user@lotus.local`
 
-- Superadmin: `superadmin@lotus.local`
-- User: `user@lotus.local`
+Password tidak disimpan hardcoded di repo.
 
-Password tidak lagi disimpan hardcoded di repo. Gunakan env seed atau baca output saat script seed dijalankan.
+## URL penting
 
-## Fitur utama
+- Homepage: `/`
+- Templates: `/templates`
+- Login: `/login`
+- Register: `/register`
+- Dashboard: `/dashboard`
+- Editor: `/dashboard/editor`
+- Publish: `/dashboard/publish`
+- Admin: `/admin`
+- Preview template: `/preview/[templateId]`
+- Preview website: `/preview-site/[siteName]?template=...`
+- Public portfolio lokal: `/s/[username]`
 
-- Auth email/password dengan Supabase
-- Dashboard protected route
-- Template engine berbasis JSON
-- Editor portfolio dengan autosave dan real-time preview
-- Subdomain multi-tenant `username.lotus.my.id`
-- Payment flow Midtrans + webhook
-- Admin panel untuk monitoring user
-- Admin panel dapat mengubah status user menjadi `draft`, `active`, atau `expired`
-- Dynamic metadata untuk SEO
+## Catatan custom domain
+
+Custom domain bisa didukung.
+
+Alur idealnya:
+- user memilih paket yang mendukung custom domain
+- user memasukkan domain di dashboard
+- sistem menampilkan instruksi DNS
+- domain diverifikasi
+- website tayang di domain milik user
 
 ## Dokumen tambahan
 

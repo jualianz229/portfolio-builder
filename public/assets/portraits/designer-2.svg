@@ -1,0 +1,8 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" fill="#FFF8FA"/>
+  <rect x="60" y="60" width="680" height="880" rx="40" fill="#F4E8F6"/>
+  <circle cx="400" cy="334" r="126" fill="#FCD5F7"/>
+  <rect x="272" y="494" width="256" height="250" rx="100" fill="#D8A8E6"/>
+  <rect x="176" y="778" width="448" height="74" rx="24" fill="#FFFFFF" fill-opacity="0.7"/>
+  <text x="400" y="824" text-anchor="middle" fill="#4B2140" font-size="32" font-family="Arial, sans-serif">Brand Designer</text>
+</svg>

@@ -11,11 +11,11 @@ export default async function AdminPage() {
     redirect("/login");
   }
 
-  if (currentUser.role !== "admin") {
+  if (!["admin", "super_admin"].includes(currentUser.role)) {
     redirect("/dashboard");
   }
 
   const users = await getAdminUsers();
 
-  return <AdminUsersTable users={users} />;
+  return <AdminUsersTable users={users} currentUser={currentUser} />;
 }

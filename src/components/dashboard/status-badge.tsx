@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils/cn";
 import { UserStatus } from "@/types/domain";
 
 const styles: Record<UserStatus, string> = {
-  draft: "bg-amber-100 text-amber-800",
-  active: "bg-emerald-100 text-emerald-800",
+  draft: "bg-[var(--portoku-paper)] text-[var(--portoku-steel)]",
+  active: "bg-[var(--portoku-steel)] text-white",
   expired: "bg-rose-100 text-rose-800",
 };
 

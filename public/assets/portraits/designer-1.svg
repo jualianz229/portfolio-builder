@@ -1,0 +1,8 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" fill="#FFF7F1"/>
+  <rect x="54" y="54" width="692" height="892" rx="36" fill="#F7E2D2"/>
+  <circle cx="400" cy="332" r="128" fill="#FFD9C8"/>
+  <rect x="270" y="492" width="260" height="252" rx="104" fill="#F4B59B"/>
+  <rect x="172" y="776" width="456" height="76" rx="22" fill="#FFFFFF" fill-opacity="0.68"/>
+  <text x="400" y="824" text-anchor="middle" fill="#5D2D20" font-size="34" font-family="Arial, sans-serif">Product Designer</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" fill="#FAFAF8"/>
+  <rect x="54" y="54" width="692" height="892" rx="36" fill="#F0EFEA"/>
+  <circle cx="400" cy="332" r="124" fill="#E4E1D8"/>
+  <rect x="274" y="494" width="252" height="248" rx="98" fill="#BEB7A7"/>
+  <rect x="170" y="778" width="460" height="74" rx="24" fill="#FFFFFF" fill-opacity="0.74"/>
+  <text x="400" y="824" text-anchor="middle" fill="#3A372F" font-size="32" font-family="Arial, sans-serif">Editorial Visual</text>
+</svg>

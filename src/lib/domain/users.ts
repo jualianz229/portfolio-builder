@@ -48,7 +48,8 @@ export function mapAppUser(data: Record<string, unknown>): AppUser {
     id: String(data.id),
     email: String(data.email),
     username: String(data.username),
-    role: (data.role as AppUser["role"]) ?? "user",
+    role: (data.role as AppUser["role"]) ?? "member",
+    membership: (data.membership as AppUser["membership"]) ?? "free",
     status: (data.status as AppUser["status"]) ?? "draft",
     templateId: String(data.template_id),
   };
@@ -73,7 +74,8 @@ export async function ensureUserRecord(input: {
 
   const username = buildUsername(input.email, input.metadataUsername);
   const role = buildRole(input.email);
-  const status: AppUser["status"] = role === "admin" ? "active" : "draft";
+  const membership: AppUser["membership"] = role === "member" ? "free" : "paid";
+  const status: AppUser["status"] = role === "member" ? "draft" : "active";
 
   const { data: insertedUser, error: insertUserError } = await supabase
     .from("users")
@@ -82,6 +84,7 @@ export async function ensureUserRecord(input: {
       email: input.email,
       username,
       role,
+      membership,
       status,
       template_id: defaultTemplateId,
     })
@@ -134,9 +137,13 @@ function buildUsername(email: string, metadataUsername?: string) {
 function buildRole(email: string): AppUser["role"] {
   const localPart = email.split("@")[0]?.toLowerCase() || "";
 
-  if (localPart === "superadmin" || localPart === "admin") {
+  if (localPart === "superadmin") {
+    return "super_admin";
+  }
+
+  if (localPart === "admin") {
     return "admin";
   }
 
-  return "user";
+  return "member";
 }

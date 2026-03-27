@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { ExternalLink, Globe, PencilLine, Sparkles } from "lucide-react";
+import { AccountSecurityPanel } from "@/components/dashboard/account-security-panel";
+import { DashboardInfoCard } from "@/components/dashboard/dashboard-page-shell";
+import { CustomDomainPanel } from "@/components/dashboard/custom-domain-panel";
 import { StatusBadge } from "@/components/dashboard/status-badge";
+import { canUseCustomDomains } from "@/lib/domain/access";
+import { getCurrentUserCustomDomains } from "@/lib/domain/custom-domains";
 import { getCurrentPortfolioData, getCurrentTemplate } from "@/lib/domain/portfolio";
 import { getCurrentAppUser } from "@/lib/domain/users";
 import { getPublicPortfolioUrl } from "@/lib/utils/domain";
@@ -19,12 +24,13 @@ export default async function DashboardPage() {
   }
 
   const liveUrl = getPublicPortfolioUrl(appUser.username);
+  const domains = await getCurrentUserCustomDomains();
 
   return (
     <div className="space-y-8">
       <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
-          <p className="text-sm font-medium text-emerald-600">Ringkasan Portfolio</p>
+          <p className="text-sm font-medium text-[var(--portoku-steel)]">Ringkasan Portfolio</p>
           <h1 className="mt-3 font-display text-3xl font-semibold text-slate-950">
             Halo, {portfolio.profile.fullName || "teman kreatif"}.
           </h1>
@@ -35,7 +41,7 @@ export default async function DashboardPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/dashboard/editor"
-              className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+              className="portoku-btn-dark inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition"
             >
               <PencilLine className="size-4" />
               Buka Editor
@@ -49,22 +55,22 @@ export default async function DashboardPage() {
             </Link>
           </div>
         </div>
-        <div className="rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-sm">
+        <div className="portoku-dark-surface rounded-[2rem] border border-slate-200 p-8 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-300">Status akun</p>
+              <p className="portoku-dark-muted text-sm">Status akun</p>
               <StatusBadge status={appUser.status} className="mt-3" />
             </div>
-            <Globe className="size-5 text-emerald-300" />
+            <Globe className="portoku-dark-text size-5" />
           </div>
-          <div className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
-            <p className="text-sm text-slate-300">URL publik</p>
-            <p className="mt-2 break-all text-lg font-semibold">{liveUrl}</p>
+          <div className="portoku-dark-pill mt-8 rounded-[1.5rem] p-5">
+            <p className="portoku-dark-muted text-sm">URL publik</p>
+            <p className="portoku-dark-text mt-2 break-all text-lg font-semibold">{liveUrl}</p>
             <a
               href={liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300"
+              className="portoku-dark-text mt-5 inline-flex items-center gap-2 text-sm font-semibold"
             >
               Buka situs live
               <ExternalLink className="size-4" />
@@ -89,6 +95,23 @@ export default async function DashboardPage() {
             </p>
           </article>
         ))}
+      </section>
+
+      <section className="grid gap-6 lg:grid-cols-[1fr_1fr]">
+        <AccountSecurityPanel appUser={appUser} />
+        {canUseCustomDomains(appUser) ? (
+          <CustomDomainPanel initialDomains={domains} appUser={appUser} />
+        ) : (
+          <DashboardInfoCard
+            title="Custom domain terkunci"
+            description="Akun Free Member masih bisa menyusun konten dan tampilan. Custom domain dibuka setelah membership berubah ke paid."
+          >
+            <div className="rounded-[1.5rem] bg-slate-50 p-5 text-sm leading-7 text-slate-600">
+              Gunakan Billing dan Publish untuk upgrade akun, lalu kembali ke dashboard ini untuk
+              menyambungkan domain milik Anda sendiri.
+            </div>
+          </DashboardInfoCard>
+        )}
       </section>
     </div>
   );

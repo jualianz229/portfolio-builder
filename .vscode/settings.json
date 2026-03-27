@@ -1,0 +1,45 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.fixAll.eslint": "explicit"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.wordWrap": "on",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.exclude": {
+    "**/.next": true,
+    "**/node_modules": true,
+    "**/.vercel": true
+  },
+  "search.exclude": {
+    "**/.next": true,
+    "**/node_modules": true,
+    "**/.vercel": true
+  },
+  "js/ts.implicitProjectConfig.checkJs": false,
+  "js/ts.tsdk": "node_modules/typescript/lib",
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  "eslint.alwaysShowStatus": true,
+  "problems.showCurrentInStatus": true,
+  "workbench.colorCustomizations": {
+    "editor.background": "#F3F3F1",
+    "editor.foreground": "#151B22",
+    "activityBar.background": "#151B22",
+    "activityBar.foreground": "#F3F3F1",
+    "sideBar.background": "#F3F3F1",
+    "sideBar.foreground": "#151B22",
+    "statusBar.background": "#202734",
+    "statusBar.foreground": "#F3F3F1",
+    "titleBar.activeBackground": "#151B22",
+    "titleBar.activeForeground": "#F3F3F1"
+  }
+}

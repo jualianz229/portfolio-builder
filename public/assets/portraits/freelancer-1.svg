@@ -1,0 +1,8 @@
+<svg width="800" height="1000" viewBox="0 0 800 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" fill="#FFFDF7"/>
+  <rect x="54" y="54" width="692" height="892" rx="36" fill="#FFF1D6"/>
+  <circle cx="400" cy="332" r="126" fill="#FFE5A8"/>
+  <rect x="272" y="494" width="256" height="248" rx="100" fill="#F2B958"/>
+  <rect x="170" y="778" width="460" height="74" rx="24" fill="#FFFFFF" fill-opacity="0.68"/>
+  <text x="400" y="824" text-anchor="middle" fill="#593A11" font-size="32" font-family="Arial, sans-serif">Freelance Builder</text>
+</svg>

@@ -1,5 +1,6 @@
 export type UserStatus = "draft" | "active" | "expired";
-export type UserRole = "user" | "admin";
+export type UserRole = "super_admin" | "admin" | "member";
+export type MembershipTier = "free" | "paid";
 
 export type SectionType =
   | "hero"
@@ -32,6 +33,15 @@ export type PortfolioTheme = {
   previewGradient: string;
 };
 
+export type TemplateCategory =
+  | "developer"
+  | "designer"
+  | "freelancer"
+  | "agency"
+  | "executive"
+  | "minimal"
+  | "dark";
+
 export type TemplateDefinition = {
   id: string;
   name: string;
@@ -39,6 +49,8 @@ export type TemplateDefinition = {
   previewGradient: string;
   sections: PortfolioSection[];
   theme: PortfolioTheme;
+  category: TemplateCategory;
+  layoutStyle?: "canvas" | "editorial" | "board" | "campaign" | "minimal";
 };
 
 export type AppUser = {
@@ -46,8 +58,25 @@ export type AppUser = {
   email: string;
   username: string;
   role: UserRole;
+  membership: MembershipTier;
   status: UserStatus;
   templateId: string;
+};
+
+export type CustomDomainStatus =
+  | "draft"
+  | "pending_dns"
+  | "verified"
+  | "failed";
+
+export type CustomDomainRecord = {
+  id: string;
+  domain: string;
+  status: CustomDomainStatus;
+  dnsTarget: string;
+  verificationMessage: string;
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type ProfileData = {
